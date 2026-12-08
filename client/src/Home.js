@@ -9,6 +9,7 @@ function Home() {
         Here you can learn about me, my education,
         my projects, and my skills.
       </p>
+      <p>This portfolio has been updated with new features and improved functionality.</p>
 
       <a href="/about">About Me</a>
     </div>
