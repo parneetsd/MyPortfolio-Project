@@ -21,10 +21,9 @@
   },
   "scripts": {
     "dev": "concurrently \"PORT=3001 npm start --prefix client\" \"nodemon server.js\"",
-    "build": "vite build",
-    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
-  },
+    "build": "npm install --prefix client && npm run build --prefix client",
+    "start": "node server.js"
+},
   "name": "mern_skeleton",
   "version": "1.0.0",
   "type": "module",

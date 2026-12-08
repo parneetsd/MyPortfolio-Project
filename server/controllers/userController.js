@@ -30,6 +30,7 @@ export const createUser = async (req, res) => {
             name: req.body.name,
             email: req.body.email,
             password: hashedPassword,
+            role: "user",
             created: new Date(),
             updated: new Date()
         });
@@ -38,6 +39,7 @@ export const createUser = async (req, res) => {
             _id: user._id,
             name: user.name,
             email: user.email,
+            role: user.role,
             created: user.created,
             updated: user.updated
         });
@@ -48,10 +50,14 @@ export const createUser = async (req, res) => {
 
 export const updateUser = async (req, res) => {
     try {
-        const updates = { ...req.body, updated: new Date() };
+        const updates = {
+            name: req.body.name,
+            email: req.body.email,
+            updated: new Date()
+        };
 
-        if (updates.password) {
-            updates.password = await bcrypt.hash(updates.password, 10);
+        if (req.body.password) {
+            updates.password = await bcrypt.hash(req.body.password, 10);
         }
 
         const user = await User.findByIdAndUpdate(
